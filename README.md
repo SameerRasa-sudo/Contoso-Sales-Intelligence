@@ -196,3 +196,117 @@ AI Data Agent preparation is complete, while actual deployment remains pending d
 
 !\[Sales Dashboard](images/dashboard.png)
 
+
+
+\## 10. Solution Architecture
+
+
+
+The following diagram illustrates the architecture of the Contoso Sales Intelligence project, from source data to business reporting.
+
+
+
+```mermaid
+
+flowchart TD
+
+&#x20;   A\["Source Data<br/>Customers.csv<br/>Products.csv<br/>Orders.csv"]
+
+
+
+&#x20;   B\["Microsoft Fabric<br/>OneLake / Lakehouse<br/>ContosoLakehouse"]
+
+
+
+&#x20;   C\["Lakehouse Tables<br/>Customers<br/>Products<br/>Orders"]
+
+
+
+&#x20;   D\["Semantic Model<br/>ContosoSalesModel"]
+
+
+
+&#x20;   E\["Relationships<br/>Customers 1 → \* Orders<br/>Products 1 → \* Orders"]
+
+
+
+&#x20;   F\["DAX Measures<br/>Revenue<br/>Profit<br/>Quantity<br/>Orders"]
+
+
+
+&#x20;   G\["Power BI Report<br/>Contoso-Sales-Report"]
+
+
+
+&#x20;   H\["Business Insights<br/>KPIs<br/>Product Analysis<br/>Customer Analysis<br/>Order Status"]
+
+
+
+&#x20;   I\["AI Data Agent Preparation<br/>Descriptions<br/>Business Rules<br/>Agent Instructions"]
+
+
+
+&#x20;   A --> B
+
+&#x20;   B --> C
+
+&#x20;   C --> D
+
+&#x20;   D --> E
+
+&#x20;   D --> F
+
+&#x20;   E --> G
+
+&#x20;   F --> G
+
+&#x20;   G --> H
+
+&#x20;   D -.-> I
+
+
+
+&#x20;   classDef source fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+
+&#x20;   classDef storage fill:#dcfce7,stroke:#16a34a,color:#14532d
+
+&#x20;   classDef model fill:#fef3c7,stroke:#d97706,color:#78350f
+
+&#x20;   classDef report fill:#f3e8ff,stroke:#9333ea,color:#581c87
+
+&#x20;   classDef ai fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+
+
+
+&#x20;   class A source
+
+&#x20;   class B,C storage
+
+&#x20;   class D,E,F model
+
+&#x20;   class G,H report
+
+&#x20;   class I ai
+
+```
+
+
+
+\*\*Architecture explanation\*\*
+
+
+
+1\. \*\*Source Data:\*\* Three CSV files provide customer, product and order information.
+
+2\. \*\*Lakehouse:\*\* Microsoft Fabric stores the data in OneLake.
+
+3\. \*\*Semantic Model:\*\* Relationships connect the three tables and DAX measures calculate business metrics.
+
+4\. \*\*Power BI:\*\* The report presents interactive business insights.
+
+5\. \*\*AI Preparation:\*\* The semantic model includes descriptions, business rules and instructions for future AI-assisted analysis.
+
+
+
+\*\*Note:\*\* The AI Data Agent is prepared conceptually but has not been deployed because of the current Trial capacity limitation.
+

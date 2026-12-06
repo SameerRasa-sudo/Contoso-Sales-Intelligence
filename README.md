@@ -310,3 +310,243 @@ flowchart TD
 
 \*\*Note:\*\* The AI Data Agent is prepared conceptually but has not been deployed because of the current Trial capacity limitation.
 
+
+
+\## 11. Data Model and DAX Measures
+
+
+
+\### Data Model Relationships
+
+
+
+The Semantic Model contains three tables:
+
+
+
+| Table | Primary Key | Purpose |
+
+|---|---|---|
+
+| Customers | customer\_id | Customer information |
+
+| Products | product\_id | Product information and pricing |
+
+| Orders | order\_id | Sales transactions |
+
+
+
+Relationships:
+
+
+
+\- `Customers\[customer\_id]` → `Orders\[customer\_id]` (One-to-Many)
+
+\- `Products\[product\_id]` → `Orders\[product\_id]` (One-to-Many)
+
+
+
+Both relationships use single-direction filtering.
+
+
+
+\### Key DAX Measures
+
+
+
+\*\*1. Total Revenue\*\*
+
+
+
+Calculates total sales revenue using order quantity and product unit price.
+
+
+
+```dax
+
+Total Revenue =
+
+SUMX(
+
+&#x20;   Orders,
+
+&#x20;   Orders\[quantity] \* RELATED(Products\[unit\_price])
+
+)
+
+```
+
+
+
+\*\*2. Total Profit\*\*
+
+
+
+Calculates total profit after product costs.
+
+
+
+```dax
+
+Total Profit =
+
+SUMX(
+
+&#x20;   Orders,
+
+&#x20;   Orders\[quantity] \*
+
+&#x20;   (
+
+&#x20;       RELATED(Products\[unit\_price]) -
+
+&#x20;       RELATED(Products\[unit\_cost])
+
+&#x20;   )
+
+)
+
+```
+
+
+
+\*\*3. Total Quantity\*\*
+
+
+
+```dax
+
+Total Quantity =
+
+SUM(Orders\[quantity])
+
+```
+
+
+
+\*\*4. Total Orders\*\*
+
+
+
+```dax
+
+Total Orders =
+
+COUNTROWS(Orders)
+
+```
+
+
+
+\*\*5. Total Customers\*\*
+
+
+
+```dax
+
+Total Customers =
+
+DISTINCTCOUNT(Customers\[customer\_id])
+
+```
+
+
+
+\*\*6. Orders Processing\*\*
+
+
+
+```dax
+
+Orders Processing =
+
+CALCULATE(
+
+&#x20;   COUNTROWS(Orders),
+
+&#x20;   Orders\[status] = "Processing"
+
+)
+
+```
+
+
+
+\*\*7. Delivered Orders\*\*
+
+
+
+```dax
+
+Delivered Orders =
+
+CALCULATE(
+
+&#x20;   COUNTROWS(Orders),
+
+&#x20;   Orders\[status] = "Delivered"
+
+)
+
+```
+
+
+
+\*\*8. Average Order Value\*\*
+
+
+
+```dax
+
+Average Order Value =
+
+DIVIDE(\[Total Revenue], \[Total Orders])
+
+```
+
+
+
+\*\*9. Average Profit\*\*
+
+
+
+```dax
+
+Average Profit =
+
+DIVIDE(\[Total Profit], \[Total Orders])
+
+```
+
+
+
+\### Business Results
+
+
+
+| KPI | Calculated Result |
+
+|---|---:|
+
+| Total Revenue | €9,230 |
+
+| Total Profit | €3,020 |
+
+| Total Quantity | 20 |
+
+| Total Orders | 8 |
+
+| Total Customers | 5 |
+
+| Orders Processing | 2 |
+
+| Delivered Orders | 4 |
+
+| Average Order Value | €1,153.75 |
+
+| Average Profit | €377.50 |
+
+
+
+These measures provide the foundation for the Power BI sales dashboard and business analysis.
+

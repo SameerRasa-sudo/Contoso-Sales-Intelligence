@@ -550,3 +550,97 @@ DIVIDE(\[Total Profit], \[Total Orders])
 
 These measures provide the foundation for the Power BI sales dashboard and business analysis.
 
+
+
+\## 12. Skills Demonstrated
+
+
+
+\### Data Engineering
+
+\- Data ingestion from CSV files
+
+\- Lakehouse architecture
+
+\- OneLake data storage
+
+\- Structured data organization
+
+
+
+\### Data Modeling
+
+\- Relational data modeling
+
+\- Primary and foreign keys
+
+\- One-to-Many relationships
+
+\- Semantic Model design
+
+
+
+\### Business Intelligence
+
+\- DAX calculations
+
+\- KPI development
+
+\- Revenue and profitability analysis
+
+\- Interactive Power BI reports
+
+\- Data visualization
+
+
+
+\### Microsoft Fabric
+
+\- Workspace management
+
+\- Lakehouse creation
+
+\- Semantic Model configuration
+
+\- Power BI report development
+
+\- AI-ready semantic model preparation
+
+
+
+\## 13. Future Improvements
+
+
+
+Potential next steps for this project include:
+
+
+
+\- Implementing automated data ingestion pipelines
+
+\- Adding data quality validation
+
+\- Introducing incremental data refresh
+
+\- Implementing a Star Schema
+
+\- Adding time intelligence measures
+
+\- Deploying a Fabric Data Agent when an eligible capacity is available
+
+
+
+\## 14. Author
+
+
+
+\*\*Sameer Rasa\*\*
+
+
+
+GitHub: \[SameerRasa-sudo](https://github.com/SameerRasa-sudo)
+
+
+
+Project: \[Contoso Sales Intelligence](https://github.com/SameerRasa-sudo/Contoso-Sales-Intelligence)
+

@@ -166,3 +166,33 @@ The Lakehouse, Semantic Model, DAX calculations and Power BI report have been im
 
 AI Data Agent preparation is complete, while actual deployment remains pending due to the Trial capacity limitation.
 
+
+
+
+
+\## 9. Project Screenshots
+
+
+
+\### Lakehouse – Data Storage
+
+
+
+!\[Contoso Lakehouse](images/lakehouse.png)
+
+
+
+\### Semantic Model – Data Relationships
+
+
+
+!\[Semantic Model](images/semantic-model.png)
+
+
+
+\### Power BI – Sales Dashboard
+
+
+
+!\[Sales Dashboard](images/dashboard.png)
+
